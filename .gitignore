@@ -1,0 +1,11 @@
+# Entornos, secretos y dependencias
+.env
+.env.*
+__pycache__/
+*.pyc
+.dart_tool/
+build/
+.DS_Store
+.pytest_cache/
+backend/.venv/
+backend/*.db

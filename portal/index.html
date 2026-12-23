@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quorix · Plataforma Web Empresarial &amp; Quorix IA</title>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f0f7ff; color: #0f172a; line-height: 1.6; }
+    .hero { max-width: 1040px; margin: 28px auto 0; background: #ffffff; border: 1px solid #bae6fd; border-radius: 16px; padding: 36px 32px; box-shadow: 0 4px 18px rgba(2, 132, 199, 0.06); }
+    .tag { display: inline-block; background: #e0f2fe; color: #0369a1; font-weight: 700; font-size: 12.5px; padding: 5px 12px; border-radius: 999px; }
+    h1 { font-size: 34px; margin: 14px 0 10px; color: #0f172a; }
+    p.sub { font-size: 16.5px; color: #475569; max-width: 780px; margin: 0 0 22px; }
+    .login-box { background: #f8fcff; border: 1px solid #7dd3fc; border-radius: 12px; padding: 20px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    input { padding: 10px 14px; border: 1px solid #7dd3fc; border-radius: 8px; font-size: 14px; background: #ffffff; color: #0f172a; }
+    button, a.btn { padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; border: none; }
+    .btn-login { background: #0284c7; color: #ffffff; }
+    .btn-login:hover { background: #0369a1; }
+    .btn-info { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; display: inline-block; }
+    .wrap { max-width: 1040px; margin: 24px auto 48px; padding: 0 4px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-top: 16px; }
+    .card { background: #ffffff; border: 1px solid #bae6fd; border-radius: 12px; padding: 20px; }
+    .card h3 { margin: 0 0 8px; color: #0369a1; font-size: 17px; }
+    .card p { margin: 0; color: #475569; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <span class="tag">QUORIX WEB · 100% EN NAVEGADOR · QUORIX IA · SESIÓN MÍN. 23H</span>
+    <h1>Quorix: Opera tu empresa desde el navegador con tu usuario</h1>
+    <p class="sub">
+      Sin descargas ni instalaciones. Ingresa con el usuario asignado y condicionado a tu industria.
+      Cada movimiento queda registrado en bitácora de seguridad y asistido por <strong>Quorix IA</strong>.
+    </p>
+
+    <div class="login-box">
+      <input id="loginEmail" type="email" placeholder="Tu usuario (correo asignado)" style="min-width:260px;" />
+      <input id="loginOrg" type="text" value="org_demo" placeholder="Empresa (org_id)" style="width:140px;" />
+      <button class="btn-login" onclick="goLogin()">Iniciar Sesión</button>
+      <a class="btn-info" href="#info-software">Información del Software</a>
+    </div>
+    <div id="loginMsg" style="margin-top:10px; font-size:13px; color:#0369a1; font-weight:600;"></div>
+  </section>
+
+  <div class="wrap" id="info-software">
+    <div class="card">
+      <h3>Información del Software Quorix</h3>
+      <p>
+        Quorix es una plataforma web multi-empresa para PyMEs y multinacionales. Tu usuario entra con la industria
+        previamente asignada y condicionada por administración, con sesión continua de mínimo <strong>23 horas de inactividad</strong>
+        para proteger procesos largos, <strong>Quorix IA</strong> en todo el flujo y trazabilidad de seguridad por cada movimiento.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Comercio y Consumo Masivo (Retail)</h3>
+        <p>Catálogo/SKU, unidades y conversiones, compras/recepción, multi-almacén/FEFO, pedidos/POS, promociones, despachos, facturación electrónica, contabilidad/impuestos y analítica.</p>
+      </div>
+      <div class="card">
+        <h3>Industria Manufacturera (Alimentos, Bebidas y Químicos)</h3>
+        <p>Fórmulas/recetas (BOM), órdenes de producción por lote, control de caducidad y calidad, consumo de materia prima, seguridad HSE y costos de planta con Quorix IA.</p>
+      </div>
+      <div class="card">
+        <h3>Servicios Financieros y Seguros</h3>
+        <p>Pólizas/créditos, evaluación de riesgo y cumplimiento, siniestros/reservas, cartera y conciliación bancaria, auditoría y reportes con Quorix IA.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function goLogin() {
+      const email = (document.getElementById("loginEmail").value || "").trim();
+      const orgId = (document.getElementById("loginOrg").value || "org_demo").trim();
+      if (!email) {
+        document.getElementById("loginMsg").textContent = "Escribe tu usuario asignado para iniciar sesión.";
+        return;
+      }
+      const r = await fetch("/api/v1/enterprise/session/open?lang=es", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ org_id: orgId, email })
+      });
+      const d = await r.json();
+      localStorage.setItem("quorix_user_email", d.email || email);
+      localStorage.setItem("quorix_user_org", d.org_id || orgId);
+      localStorage.setItem("quorix_user_industry", d.industry || "retail");
+      localStorage.setItem("quorix_user_role", d.role || "viewer");
+      window.location.href = `/cliente?user=${encodeURIComponent(d.email || email)}&org=${encodeURIComponent(d.org_id || orgId)}`;
+    }
+  </script>
+</body>
+</html>

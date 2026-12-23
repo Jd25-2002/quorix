@@ -1,0 +1,499 @@
+================================================================================
+QUORIX BACKEND - AUDITORIA PUNTO POR PUNTO
+Directorio raiz: /Users/pc/Library/Mobile Documents/com~apple~CloudDocs/Quorix/backend
+================================================================================
+
+[1] ARCHIVOS DEL PROYECTO (.py, .html, .js, .sql, .db, .sqlite*)
+  - quorix.db (225280 bytes)
+  - quorix_dev.db (471040 bytes)
+  - quorix_saas.db (36864 bytes)
+  - app/__init__.py (47 bytes)
+  - app/main.py (93182 bytes)
+  - app/api/__init__.py (38 bytes)
+  - app/api/routes.py (35300 bytes)
+  - app/connectors/base.py (1921 bytes)
+  - app/connectors/providers.py (3746 bytes)
+  - app/core/__init__.py (76 bytes)
+  - app/core/audit.py (1247 bytes)
+  - app/core/audit_models.py (668 bytes)
+  - app/core/config.py (724 bytes)
+  - app/core/security.py (4973 bytes)
+  - app/db/models.py (1784 bytes)
+  - app/db/session.py (705 bytes)
+  - app/db/store.py (5887 bytes)
+  - app/modules/__init__.py (49 bytes)
+  - app/modules/auth_saas.py (17774 bytes)
+  - app/modules/enterprise_suite.py (128654 bytes)
+  - app/modules/flow_models.py (908 bytes)
+  - app/modules/flows.py (6180 bytes)
+  - app/modules/quorix_ai.py (2690 bytes)
+  - app/modules/reports.py (7158 bytes)
+  - tests/test_auth_saas.py (1273 bytes)
+  - tests/test_bearer_auth.py (919 bytes)
+  - tests/test_command_center_extras.py (471 bytes)
+  - tests/test_connectors.py (1217 bytes)
+  - tests/test_exports_and_ui.py (1831 bytes)
+  - tests/test_flow_approval.py (4280 bytes)
+  - tests/test_flows.py (1783 bytes)
+  - tests/test_persistence.py (1161 bytes)
+  - tests/test_quorix_ai.py (820 bytes)
+  - tests/test_reports.py (1452 bytes)
+  - tests/test_security_audit.py (3615 bytes)
+
+[2] FUNCIONES, CLASES Y DUPLICADOS POR ARCHIVO PYTHON
+
+--- Archivo: app/__init__.py (1 lineas) ---
+
+--- Archivo: app/api/__init__.py (1 lineas) ---
+
+--- Archivo: app/api/routes.py (965 lineas) ---
+  L23-L32: class FlowActionRequest -> metodos: ninguno
+  L35-L40: class ReportGenerateRequest -> metodos: ninguno
+  L43-L49: class ConnectorSyncRequest -> metodos: ninguno
+  L52-L72: def _build_report_rows(report) decs=[]
+  L76-L77: def favicon() decs=["ui_router.get('/favicon.ico', status_code=204)"]
+  L81-L567: def command_center_page() decs=["ui_router.get('/command-center', response_class=HTMLResponse)"]
+  L571-L573: def health_check() decs=["router.get('/health')"]
+  L577-L587: def get_my_permissions(actor) decs=["router.get('/me/permissions')"]
+  L591-L651: def execute_flow(payload, actor) decs=["router.post('/flows/execute', response_model=FlowExecutionResult)"]
+  L655-L676: def list_flow_executions(actor) decs=["router.get('/flows/executions', response_model=list[FlowExecutionResult])"]
+  L680-L710: def get_audit_events(outcome, action, actor) decs=["router.get('/audit/events', response_model=list[AuditEvent])"]
+  L714-L745: def generate_double_layer_report(payload, actor) decs=["router.post('/reports/double-layer', response_model=DoubleLayerReport)"]
+  L749-L758: def quick_double_layer_report(department, industry_profile, actor) decs=["router.get('/reports/double-layer/quick', response_model=DoubleLayerReport)"]
+  L762-L808: def export_double_layer_report_csv(department, industry_profile, actor) decs=["router.get('/reports/double-layer/export.csv')"]
+  L812-L863: def export_double_layer_report_xlsx(department, industry_profile, actor) decs=["router.get('/reports/double-layer/export.xlsx')"]
+  L867-L888: def list_connectors_status(actor) decs=["router.get('/connectors/status', response_model=list[ConnectorStatus])"]
+  L892-L929: def sync_connector(payload, actor) decs=["router.post('/connectors/sync', response_model=SyncResult)"]
+  L933-L965: def approve_flow(execution_id, actor) decs=["router.post('/flows/{execution_id}/approve', response_model=FlowExecutionResult)"]
+
+--- Archivo: app/connectors/base.py (62 lineas) ---
+  L10-L16: class ConnectorProvider -> metodos: ninguno
+  L19-L29: class ConnectorStatus -> metodos: ninguno
+  L32-L41: class SyncResult -> metodos: ninguno
+  L44-L62: class BaseConnector -> metodos: check_status(L51), sync(L55)
+
+--- Archivo: app/connectors/providers.py (106 lineas) ---
+  L7-L60: class _BaseEcosystemConnector -> metodos: __init__(L14), check_status(L17), sync(L32)
+  L63-L66: class Microsoft365Connector -> metodos: ninguno
+  L69-L72: class GoogleWorkspaceConnector -> metodos: ninguno
+  L75-L79: class PowerBIConnector -> metodos: ninguno
+  L82-L85: class OfficeFilesConnector -> metodos: ninguno
+  L88-L103: class ConnectorRegistry -> metodos: __init__(L91), get(L99), list_statuses(L102)
+
+--- Archivo: app/core/__init__.py (1 lineas) ---
+
+--- Archivo: app/core/audit.py (39 lineas) ---
+  L9-L36: class AuditLogger -> metodos: record(L12), list_by_org(L34)
+
+--- Archivo: app/core/audit_models.py (21 lineas) ---
+  L9-L21: class AuditEvent -> metodos: ninguno
+
+--- Archivo: app/core/config.py (26 lineas) ---
+  L10-L23: class Settings -> metodos: ninguno
+
+--- Archivo: app/core/security.py (158 lineas) ---
+  L14-L21: class Role -> metodos: ninguno
+  L64-L70: class ActorContext -> metodos: ninguno
+  L73-L83: def issue_actor_token(user_id, org_id, role, department) decs=[]
+  L86-L105: def _parse_actor_token(token) decs=[]
+  L108-L110: def has_permission(role, permission) decs=[]
+  L113-L158: def get_actor_context(authorization, x_user_id, x_org_id, x_role, x_department) decs=[]
+
+--- Archivo: app/db/models.py (42 lineas) ---
+  L7-L22: class AuditEventRecord -> metodos: ninguno
+  L25-L42: class FlowExecutionRecord -> metodos: ninguno
+
+--- Archivo: app/db/session.py (24 lineas) ---
+  L20-L24: def init_db() decs=[]
+
+--- Archivo: app/db/store.py (156 lineas) ---
+  L11-L153: class PersistentStore -> metodos: __init__(L14), _ensure_ready(L17), save_audit_event(L22), list_audit_events(L40), save_flow_execution(L71), list_flow_executions(L91), approve_flow_execution(L120)
+
+--- Archivo: app/main.py (2039 lineas) ---
+  L15-L18: async def lifespan(_app) decs=['asynccontextmanager']
+  L40-L43: def integrated_app_entry() decs=["app.get('/app', include_in_schema=False)"]
+  L53-L69: async def _saas_token_identity_middleware(request, call_next) decs=["app.middleware('http')"]
+  L80-L84: def quorix_portal_home() decs=["app.get('/portal')"]
+  L89-L103: def _verify_admin_for_command_center(authorization, x_role) decs=[]
+  L106-L111: def quorix_admin_command_center(authorization, x_role) decs=["app.get('/admin/command-center')"]
+  L121-L136: def _verify_admin_for_command_center(authorization, x_role) decs=[]
+  L139-L144: def quorix_admin_command_center(authorization, x_role) decs=["app.get('/admin/command-center', response_class=_CCHTMLResponse)"]
+  L1106-L1110: def quorix_home_page() decs=["app.get('/', response_class=_HomeHTML, include_in_schema=False)"]
+  L1113-L1114: def quorix_portal_page() decs=["app.get('/portal', response_class=_HomeHTML, include_in_schema=False)"]
+  L1554-L2039: def quorix_retail_client_portal() decs=["app.get('/cliente', response_class=_RetailHTML, include_in_schema=False)"]
+
+--- Archivo: app/modules/__init__.py (1 lineas) ---
+
+--- Archivo: app/modules/auth_saas.py (486 lineas) ---
+  L21-L25: def _db_path() decs=[]
+  L28-L33: def _connect() decs=[]
+  L36-L39: def hash_password(password, salt_hex) decs=[]
+  L42-L47: def verify_password(password, stored_hash) decs=[]
+  L50-L60: def issue_session_token(user_id, org_id, role, email) decs=[]
+  L63-L81: def decode_session_token(token) decs=[]
+  L84-L141: def init_saas_auth_db() decs=[]
+  L144-L147: class LoginRequest -> metodos: ninguno
+  L150-L155: class CreateUserRequest -> metodos: ninguno
+  L159-L209: def login(req) decs=["router.post('/login')"]
+  L213-L227: def me(authorization) decs=["router.get('/me')"]
+  L231-L280: def create_company_user(req, authorization) decs=["router.post('/users')"]
+  L282-L288: class CreateOrganizationRequest -> metodos: ninguno
+  L291-L299: def _is_platform_authorized(authorization, admin_key) decs=[]
+  L303-L325: def list_organizations(authorization, x_platform_admin_key) decs=["router.get('/organizations')"]
+  L329-L383: def create_organization_with_owner(req, authorization, x_platform_admin_key) decs=["router.post('/organizations')"]
+  L385-L386: class ToggleUserStatusRequest -> metodos: ninguno
+  L389-L395: def _require_caller(authorization) decs=[]
+  L399-L448: def list_company_users(org_id, authorization) decs=["router.get('/users')"]
+  L452-L486: def set_user_status(user_id, req, authorization) decs=["router.patch('/users/{user_id}/status')"]
+
+--- Archivo: app/modules/enterprise_suite.py (2969 lineas) ---
+  L22-L23: def _now_iso() decs=[]
+  L26-L32: def _db_path() decs=[]
+  L38-L63: def _ensure_session_tables(conn) decs=[]
+  L66-L71: def _qx_migrate_updated_at(conn) decs=[]
+  L75-L100: def _qx_ensure_base_tables(conn) decs=[]
+  L104-L126: def _qx_ensure_finance_entries_cols(conn) decs=[]
+  L130-L159: def _qx_ensure_created_by_default(conn) decs=[]
+  L163-L177: def _qx_ensure_pos_reconciliations_cols(conn) decs=[]
+  L180-L191: def _get_conn() decs=[]
+  L194-L280: def _ensure_schema(conn) decs=[]
+  L283-L296: def _ai_copiloto(lang, area, context_data) decs=[]
+  L299-L303: class AuthContext -> metodos: ninguno
+  L306-L323: def get_auth_context(authorization, x_org_id, x_role, x_actor, lang) decs=[]
+  L326-L332: def require_admin(ctx) decs=[]
+  L338-L361: def _ensure_security_ledger(conn) decs=[]
+  L364-L371: def _classify_severity(action, details) decs=[]
+  L374-L444: def _record_security_movement(conn, ctx, area, action, entity_id, before_state, after_state) decs=[]
+  L446-L475: def _record_audit(conn, ctx, area, action, entity_id, details) decs=[]
+  L478-L556: def _seed_defaults_if_empty(conn, ctx) decs=[]
+  L559-L566: class FinanceCreateIn -> metodos: ninguno
+  L569-L576: class InventoryCreateIn -> metodos: ninguno
+  L579-L585: class OrderCreateIn -> metodos: ninguno
+  L588-L594: class HrCreateIn -> metodos: ninguno
+  L597-L600: class ConnectorCreateIn -> metodos: ninguno
+  L603-L608: class QuickRunIn -> metodos: ninguno
+  L611-L613: class AiOrchestrateIn -> metodos: ninguno
+  L617-L700: def enterprise_overview(ctx) decs=["router.get('/overview')"]
+  L704-L750: def create_finance_entry(payload, ctx) decs=["router.post('/finance/entries')"]
+  L754-L801: def upsert_inventory_item(payload, ctx) decs=["router.post('/inventory/items')"]
+  L805-L911: def create_connected_order(payload, ctx) decs=["router.post('/orders')"]
+  L915-L963: def create_employee_connected(payload, ctx) decs=["router.post('/hr/employees')"]
+  L967-L992: def register_connector(payload, ctx) decs=["router.post('/connectors')"]
+  L996-L1019: def quick_run_cycle(payload, ctx) decs=["router.post('/quick-run')"]
+  L1023-L1047: def ai_orchestrate(payload, ctx) decs=["router.post('/ai-orchestrate')"]
+  L1051-L1064: def admin_command_center_data(ctx) decs=["router.get('/admin/command-center-data')"]
+  L1067-L1071: class AssignUserIndustryIn -> metodos: ninguno
+  L1074-L1077: class SessionOpenIn -> metodos: ninguno
+  L1081-L1113: def admin_assign_user_industry(payload, ctx) decs=["router.post('/admin/assign-industry')"]
+  L1117-L1164: def open_persistent_session(payload, lang) decs=["router.post('/session/open')"]
+  L1168-L1181: def get_security_ledger(limit, ctx) decs=["router.get('/security/ledger')"]
+  L1185-L1232: def verify_security_ledger(ctx) decs=["router.get('/security/verify')"]
+  L1235-L1265: def _ensure_retail_tables(conn) decs=[]
+  L1268-L1280: class RetailLineItem -> metodos: ninguno
+  L1283-L1304: class RetailOperationIn -> metodos: ninguno
+  L1316-L1521: def operate_retail_function(payload, ctx) decs=["router.post('/retail/operate')"]
+  L1524-L1537: def list_retail_movements(limit, ctx) decs=["router.get('/retail/movements')"]
+  L1540-L1563: def _ensure_department_tables(conn) decs=[]
+  L1566-L1581: class DepartmentOperationIn -> metodos: ninguno
+  L1585-L1750: def operate_department_function(payload, ctx) decs=["router.post('/department/operate')"]
+  L1754-L1777: def list_department_records(department_key, limit, ctx) decs=["router.get('/department/records')"]
+  L1780-L1785: class AreaContextChatIn -> metodos: ninguno
+  L1789-L1880: def ai_area_context_chat(payload, ctx) decs=["router.post('/ai-context-chat')"]
+  L1883-L1929: def _ensure_quorix_core_12_tables(conn) decs=[]
+  L1932-L1937: class BranchTransferIn -> metodos: ninguno
+  L1941-L1993: def transfer_stock_between_warehouses(payload, ctx) decs=["router.post('/logistics/transfer')"]
+  L1996-L2029: def _ensure_pos_rma_tables(conn) decs=[]
+  L2032-L2038: class PosShiftCloseIn -> metodos: ninguno
+  L2041-L2047: class RmaReturnIn -> metodos: ninguno
+  L2051-L2103: def close_pos_shift_endpoint(payload, ctx) decs=["router.post('/pos/shift/close')"]
+  L2107-L2169: def process_rma_return_endpoint(payload, ctx) decs=["router.post('/after-sales/rma-return')"]
+  L2172-L2191: def _ensure_omni_tables(conn) decs=[]
+  L2194-L2200: class OmniReserveIn -> metodos: ninguno
+  L2203-L2205: class OmniOrderActionIn -> metodos: ninguno
+  L2209-L2255: def reserve_omni_order_endpoint(payload, ctx) decs=["router.post('/omnichannel/orders/reserve')"]
+  L2259-L2312: def fulfill_omni_order_endpoint(payload, ctx) decs=["router.post('/omnichannel/orders/fulfill')"]
+  L2316-L2355: def cancel_omni_order_endpoint(payload, ctx) decs=["router.post('/omnichannel/orders/cancel')"]
+  L2359-L2416: def bi_executive_summary(branch_id, ctx) decs=["router.get('/bi/executive-summary')"]
+  L2420-L2434: def bi_export_csv(branch_id, ctx) decs=["router.get('/bi/export.csv', response_class=PlainTextResponse)"]
+  L2437-L2503: def _ensure_quorix_all_tables(conn) decs=[]
+  L2506-L2511: class QxTransferIn -> metodos: ninguno
+  L2514-L2520: class QxPosCloseIn -> metodos: ninguno
+  L2523-L2529: class QxRmaIn -> metodos: ninguno
+  L2532-L2538: class QxOmniReserveIn -> metodos: ninguno
+  L2542-L2563: def qx_logistics_transfer(payload, ctx) decs=["router.post('/logistics/transfer')"]
+  L2567-L2596: def qx_pos_shift_close(payload, ctx) decs=["router.post('/pos/shift/close')"]
+  L2600-L2628: def qx_rma_return(payload, ctx) decs=["router.post('/after-sales/rma-return')"]
+  L2632-L2654: def qx_omni_reserve(payload, ctx) decs=["router.post('/omnichannel/orders/reserve')"]
+  L2658-L2672: def qx_bi_executive_summary(branch_id, ctx) decs=["router.get('/bi/executive-summary')"]
+  L2676-L2679: def qx_bi_export_csv(branch_id, ctx) decs=["router.get('/bi/export.csv', response_class=PlainTextResponse)"]
+  L2681-L2694: def _ensure_erp_inventory_table(conn) decs=[]
+  L2697-L2704: def _ensure_updated_at_columns(conn) decs=[]
+  L2706-L2781: def _ensure_qx_retail_tables(conn) decs=[]
+  L2784-L2789: def _safe_qx_audit(conn, ctx, area, tier, entity_id, detail) decs=[]
+  L2792-L2797: class QxTransferIn -> metodos: ninguno
+  L2800-L2806: class QxPosCloseIn -> metodos: ninguno
+  L2809-L2815: class QxRmaIn -> metodos: ninguno
+  L2818-L2824: class QxOmniReserveIn -> metodos: ninguno
+  L2828-L2849: def qx_logistics_transfer(payload, ctx) decs=["router.post('/logistics/transfer')"]
+  L2853-L2882: def qx_pos_shift_close(payload, ctx) decs=["router.post('/pos/shift/close')"]
+  L2886-L2914: def qx_rma_return(payload, ctx) decs=["router.post('/after-sales/rma-return')"]
+  L2918-L2940: def qx_omni_reserve(payload, ctx) decs=["router.post('/omnichannel/orders/reserve')"]
+  L2944-L2962: def qx_bi_executive_summary(branch_id, ctx) decs=["router.get('/bi/executive-summary')"]
+  L2966-L2969: def qx_bi_export_csv(branch_id, ctx) decs=["router.get('/bi/export.csv', response_class=PlainTextResponse)"]
+
+--- Archivo: app/modules/flow_models.py (32 lineas) ---
+  L9-L14: class FlowStatus -> metodos: ninguno
+  L17-L32: class FlowExecutionResult -> metodos: ninguno
+
+--- Archivo: app/modules/flows.py (150 lineas) ---
+  L12-L18: class FlowRulePolicy -> metodos: ninguno
+  L21-L147: class UniversalFlowEngine -> metodos: __init__(L24), get_policy(L52), run(L65), approve_execution(L141), list_by_org(L145)
+
+--- Archivo: app/modules/quorix_ai.py (69 lineas) ---
+  L12-L16: class AiAssistRequest -> metodos: ninguno
+  L20-L69: def quorix_ai_assist(req, authorization, x_org_id, x_role) decs=["router.post('/assist')"]
+
+--- Archivo: app/modules/reports.py (176 lineas) ---
+  L9-L16: class Department -> metodos: ninguno
+  L19-L25: class ExecutiveLayer -> metodos: ninguno
+  L28-L35: class TechnicalMetric -> metodos: ninguno
+  L38-L44: class TechnicalLayer -> metodos: ninguno
+  L47-L56: class DoubleLayerReport -> metodos: ninguno
+  L59-L173: class DoubleLayerReportEngine -> metodos: generate(L62)
+
+--- Archivo: tests/test_auth_saas.py (38 lineas) ---
+  L7-L38: def test_saas_auth_org_users_and_token_identity() decs=[]
+
+--- Archivo: tests/test_bearer_auth.py (31 lineas) ---
+  L10-L31: def test_bearer_token_authenticates_actor_and_enforces_role() decs=[]
+
+--- Archivo: tests/test_command_center_extras.py (17 lineas) ---
+  L7-L9: def test_favicon_returns_204() decs=[]
+  L12-L17: def test_command_center_includes_audit_filter_and_executions() decs=[]
+
+--- Archivo: tests/test_connectors.py (33 lineas) ---
+  L9-L33: def test_connectors_status_and_idempotent_sync() decs=[]
+
+--- Archivo: tests/test_exports_and_ui.py (50 lineas) ---
+  L9-L13: def test_command_center_ui_renders() decs=[]
+  L16-L31: def test_export_csv_and_xlsx_for_authorized_role() decs=[]
+  L33-L50: def test_export_csv_and_xlsx_with_bearer_token() decs=[]
+
+--- Archivo: tests/test_flow_approval.py (143 lineas) ---
+  L9-L43: def test_approve_pending_flow_requires_permission_and_completes_for_owner() decs=[]
+  L46-L76: def test_cannot_approve_flow_from_another_organization() decs=[]
+  L78-L104: def test_approving_already_approved_flow_does_not_duplicate_badge() decs=[]
+  L106-L143: def test_executions_list_isolates_organizations() decs=[]
+
+--- Archivo: tests/test_flows.py (55 lineas) ---
+  L9-L29: def test_high_amount_cobro_requires_approval_when_not_approved() decs=[]
+  L32-L55: def test_owner_can_approve_and_sync_flow_with_idempotency() decs=[]
+
+--- Archivo: tests/test_persistence.py (35 lineas) ---
+  L9-L35: def test_flow_and_audit_persist_and_can_be_listed() decs=[]
+
+--- Archivo: tests/test_quorix_ai.py (24 lineas) ---
+  L7-L24: def test_quorix_ai_assist_respects_tenant_context() decs=[]
+
+--- Archivo: tests/test_reports.py (43 lineas) ---
+  L9-L31: def test_finance_double_layer_report_includes_executive_and_technical_layers() decs=[]
+  L34-L43: def test_quick_report_endpoint_works_for_department() decs=[]
+
+--- Archivo: tests/test_security_audit.py (113 lineas) ---
+  L9-L12: def test_health_endpoint() decs=[]
+  L15-L38: def test_viewer_cannot_execute_flow_and_denial_is_audited() decs=[]
+  L41-L62: def test_audit_isolates_organizations() decs=[]
+  L64-L113: def test_audit_events_filters_by_outcome_and_action() decs=[]
+
+[3] DEFINICIONES REPETIDAS / DUPLICADAS
+  - QxOmniReserveIn: app/modules/enterprise_suite.py:L2532, app/modules/enterprise_suite.py:L2818
+  - QxPosCloseIn: app/modules/enterprise_suite.py:L2514, app/modules/enterprise_suite.py:L2800
+  - QxRmaIn: app/modules/enterprise_suite.py:L2523, app/modules/enterprise_suite.py:L2809
+  - QxTransferIn: app/modules/enterprise_suite.py:L2506, app/modules/enterprise_suite.py:L2792
+  - _db_path: app/modules/auth_saas.py:L21, app/modules/enterprise_suite.py:L26
+  - _verify_admin_for_command_center: app/main.py:L89, app/main.py:L121
+  - quorix_admin_command_center: app/main.py:L106, app/main.py:L139
+  - qx_bi_executive_summary: app/modules/enterprise_suite.py:L2658, app/modules/enterprise_suite.py:L2944
+  - qx_bi_export_csv: app/modules/enterprise_suite.py:L2676, app/modules/enterprise_suite.py:L2966
+  - qx_logistics_transfer: app/modules/enterprise_suite.py:L2542, app/modules/enterprise_suite.py:L2828
+  - qx_omni_reserve: app/modules/enterprise_suite.py:L2632, app/modules/enterprise_suite.py:L2918
+  - qx_pos_shift_close: app/modules/enterprise_suite.py:L2567, app/modules/enterprise_suite.py:L2853
+  - qx_rma_return: app/modules/enterprise_suite.py:L2600, app/modules/enterprise_suite.py:L2886
+
+[4] RUTAS REGISTRADAS EN app.main:app
+  - GET    /                                             -> quorix_home_page
+  - GET    /admin/command-center                         -> quorix_admin_command_center
+  - GET    /admin/command-center                         -> quorix_admin_command_center
+  - POST   /api/v1/ai/assist                             -> quorix_ai_assist
+  - GET    /api/v1/audit/events                          -> get_audit_events
+  - POST   /api/v1/auth/login                            -> login
+  - GET    /api/v1/auth/me                               -> me
+  - GET    /api/v1/auth/organizations                    -> list_organizations
+  - POST   /api/v1/auth/organizations                    -> create_organization_with_owner
+  - POST   /api/v1/auth/users                            -> create_company_user
+  - GET    /api/v1/auth/users                            -> list_company_users
+  - PATCH  /api/v1/auth/users/{user_id}/status           -> set_user_status
+  - GET    /api/v1/connectors/status                     -> list_connectors_status
+  - POST   /api/v1/connectors/sync                       -> sync_connector
+  - POST   /api/v1/enterprise/admin/assign-industry      -> admin_assign_user_industry
+  - GET    /api/v1/enterprise/admin/command-center-data  -> admin_command_center_data
+  - POST   /api/v1/enterprise/after-sales/rma-return     -> process_rma_return_endpoint
+  - POST   /api/v1/enterprise/after-sales/rma-return     -> qx_rma_return
+  - POST   /api/v1/enterprise/after-sales/rma-return     -> qx_rma_return
+  - POST   /api/v1/enterprise/ai-context-chat            -> ai_area_context_chat
+  - POST   /api/v1/enterprise/ai-orchestrate             -> ai_orchestrate
+  - GET    /api/v1/enterprise/bi/executive-summary       -> bi_executive_summary
+  - GET    /api/v1/enterprise/bi/executive-summary       -> qx_bi_executive_summary
+  - GET    /api/v1/enterprise/bi/executive-summary       -> qx_bi_executive_summary
+  - GET    /api/v1/enterprise/bi/export.csv              -> bi_export_csv
+  - GET    /api/v1/enterprise/bi/export.csv              -> qx_bi_export_csv
+  - GET    /api/v1/enterprise/bi/export.csv              -> qx_bi_export_csv
+  - POST   /api/v1/enterprise/connectors                 -> register_connector
+  - POST   /api/v1/enterprise/department/operate         -> operate_department_function
+  - GET    /api/v1/enterprise/department/records         -> list_department_records
+  - POST   /api/v1/enterprise/finance/entries            -> create_finance_entry
+  - POST   /api/v1/enterprise/hr/employees               -> create_employee_connected
+  - POST   /api/v1/enterprise/inventory/items            -> upsert_inventory_item
+  - POST   /api/v1/enterprise/logistics/transfer         -> transfer_stock_between_warehouses
+  - POST   /api/v1/enterprise/logistics/transfer         -> qx_logistics_transfer
+  - POST   /api/v1/enterprise/logistics/transfer         -> qx_logistics_transfer
+  - POST   /api/v1/enterprise/omnichannel/orders/cancel  -> cancel_omni_order_endpoint
+  - POST   /api/v1/enterprise/omnichannel/orders/fulfill -> fulfill_omni_order_endpoint
+  - POST   /api/v1/enterprise/omnichannel/orders/reserve -> reserve_omni_order_endpoint
+  - POST   /api/v1/enterprise/omnichannel/orders/reserve -> qx_omni_reserve
+  - POST   /api/v1/enterprise/omnichannel/orders/reserve -> qx_omni_reserve
+  - POST   /api/v1/enterprise/orders                     -> create_connected_order
+  - GET    /api/v1/enterprise/overview                   -> enterprise_overview
+  - POST   /api/v1/enterprise/pos/shift/close            -> close_pos_shift_endpoint
+  - POST   /api/v1/enterprise/pos/shift/close            -> qx_pos_shift_close
+  - POST   /api/v1/enterprise/pos/shift/close            -> qx_pos_shift_close
+  - POST   /api/v1/enterprise/quick-run                  -> quick_run_cycle
+  - GET    /api/v1/enterprise/retail/movements           -> list_retail_movements
+  - POST   /api/v1/enterprise/retail/operate             -> operate_retail_function
+  - GET    /api/v1/enterprise/security/ledger            -> get_security_ledger
+  - GET    /api/v1/enterprise/security/verify            -> verify_security_ledger
+  - POST   /api/v1/enterprise/session/open               -> open_persistent_session
+  - POST   /api/v1/flows/execute                         -> execute_flow
+  - GET    /api/v1/flows/executions                      -> list_flow_executions
+  - POST   /api/v1/flows/{execution_id}/approve          -> approve_flow
+  - GET    /api/v1/health                                -> health_check
+  - GET    /api/v1/me/permissions                        -> get_my_permissions
+  - POST   /api/v1/reports/double-layer                  -> generate_double_layer_report
+  - GET    /api/v1/reports/double-layer/export.csv       -> export_double_layer_report_csv
+  - GET    /api/v1/reports/double-layer/export.xlsx      -> export_double_layer_report_xlsx
+  - GET    /api/v1/reports/double-layer/quick            -> quick_double_layer_report
+  - GET    /app                                          -> integrated_app_entry
+  - GET    /cliente                                      -> quorix_retail_client_portal
+  - GET    /command-center                               -> command_center_page
+  - GET    /docs                                         -> swagger_ui_html
+  - GET    /docs/oauth2-redirect                         -> swagger_ui_redirect
+  - GET    /favicon.ico                                  -> favicon
+  - GET    /openapi.json                                 -> openapi
+  - GET    /portal                                       -> quorix_portal_home
+  - GET    /portal                                       -> quorix_portal_page
+  - GET    /redoc                                        -> redoc_html
+
+[5] SENTENCIAS INSERT INTO EN CODIGO PYTHON
+  - app/modules/auth_saas.py:L120 tabla=saas_organizations cols_explicitas=5 placeholders(?)= 4
+  - app/modules/auth_saas.py:L136 tabla=saas_users cols_explicitas=8 placeholders(?)= 7
+  - app/modules/auth_saas.py:L267 tabla=saas_users cols_explicitas=8 placeholders(?)= 7
+  - app/modules/auth_saas.py:L355 tabla=saas_organizations cols_explicitas=5 placeholders(?)= 4
+  - app/modules/auth_saas.py:L362 tabla=saas_users cols_explicitas=8 placeholders(?)= 6
+  - app/modules/enterprise_suite.py:L421 tabla=erp_security_ledger cols_explicitas=15 placeholders(?)= 15
+  - app/modules/enterprise_suite.py:L457 tabla=erp_audit_events cols_explicitas=10 placeholders(?)= 10
+  - app/modules/enterprise_suite.py:L491 tabla=erp_inventory_items cols_explicitas=11 placeholders(?)= 11
+  - app/modules/enterprise_suite.py:L510 tabla=erp_finance_entries cols_explicitas=13 placeholders(?)= 13
+  - app/modules/enterprise_suite.py:L529 tabla=erp_employees cols_explicitas=10 placeholders(?)= 10
+  - app/modules/enterprise_suite.py:L542 tabla=erp_connectors cols_explicitas=8 placeholders(?)= 8
+  - app/modules/enterprise_suite.py:L725 tabla=erp_finance_entries cols_explicitas=13 placeholders(?)= 13
+  - app/modules/enterprise_suite.py:L787 tabla=erp_inventory_items cols_explicitas=11 placeholders(?)= 11
+  - app/modules/enterprise_suite.py:L847 tabla=erp_inventory_items cols_explicitas=11 placeholders(?)= 11
+  - app/modules/enterprise_suite.py:L877 tabla=erp_orders cols_explicitas=12 placeholders(?)= 12
+  - app/modules/enterprise_suite.py:L888 tabla=erp_finance_entries cols_explicitas=13 placeholders(?)= 13
+  - app/modules/enterprise_suite.py:L932 tabla=erp_employees cols_explicitas=10 placeholders(?)= 10
+  - app/modules/enterprise_suite.py:L943 tabla=erp_finance_entries cols_explicitas=13 placeholders(?)= 13
+  - app/modules/enterprise_suite.py:L982 tabla=erp_connectors cols_explicitas=8 placeholders(?)= 8
+  - app/modules/enterprise_suite.py:L1092 tabla=erp_user_credentials cols_explicitas=7 placeholders(?)= 6
+  - app/modules/enterprise_suite.py:L1142 tabla=erp_active_sessions cols_explicitas=8 placeholders(?)= 8
+  - app/modules/enterprise_suite.py:L1412 tabla=erp_inventory cols_explicitas=9 placeholders(?)= 9
+  - app/modules/enterprise_suite.py:L1423 tabla=erp_finance_entries cols_explicitas=9 placeholders(?)= 6
+  - app/modules/enterprise_suite.py:L1429 tabla=erp_finance_entries cols_explicitas=9 placeholders(?)= 6
+  - app/modules/enterprise_suite.py:L1435 tabla=erp_finance_entries cols_explicitas=9 placeholders(?)= 6
+  - app/modules/enterprise_suite.py:L1441 tabla=erp_finance_entries cols_explicitas=9 placeholders(?)= 6
+  - app/modules/enterprise_suite.py:L1463 tabla=retail_movements cols_explicitas=23 placeholders(?)= 23
+  - app/modules/enterprise_suite.py:L1629 tabla=erp_inventory cols_explicitas=9 placeholders(?)= 9
+  - app/modules/enterprise_suite.py:L1636 tabla=erp_finance_entries cols_explicitas=9 placeholders(?)= 7
+  - app/modules/enterprise_suite.py:L1644 tabla=erp_finance_entries cols_explicitas=9 placeholders(?)= 6
+  - app/modules/enterprise_suite.py:L1652 tabla=erp_finance_entries cols_explicitas=9 placeholders(?)= 6
+  - app/modules/enterprise_suite.py:L1660 tabla=erp_hr_employees cols_explicitas=8 placeholders(?)= 7
+  - app/modules/enterprise_suite.py:L1666 tabla=erp_finance_entries cols_explicitas=9 placeholders(?)= 6
+  - app/modules/enterprise_suite.py:L1674 tabla=erp_finance_entries cols_explicitas=9 placeholders(?)= 7
+  - app/modules/enterprise_suite.py:L1707 tabla=erp_department_records cols_explicitas=16 placeholders(?)= 15
+  - app/modules/enterprise_suite.py:L1973 tabla=qx_branch_transfers cols_explicitas=10 placeholders(?)= 9
+  - app/modules/enterprise_suite.py:L1989 tabla=qx_idempotency cols_explicitas=5 placeholders(?)= 4
+  - app/modules/enterprise_suite.py:L2076 tabla=qx_pos_reconciliations cols_explicitas=16 placeholders(?)= 16
+  - app/modules/enterprise_suite.py:L2081 tabla=erp_finance_entries cols_explicitas=9 placeholders(?)= 6
+  - app/modules/enterprise_suite.py:L2099 tabla=qx_idempotency cols_explicitas=NO_LISTADAS placeholders(?)= 4
+  - app/modules/enterprise_suite.py:L2143 tabla=qx_rma_returns cols_explicitas=11 placeholders(?)= 11
+  - app/modules/enterprise_suite.py:L2148 tabla=erp_finance_entries cols_explicitas=9 placeholders(?)= 6
+  - app/modules/enterprise_suite.py:L2165 tabla=qx_idempotency cols_explicitas=NO_LISTADAS placeholders(?)= 4
+  - app/modules/enterprise_suite.py:L2236 tabla=qx_omni_orders cols_explicitas=12 placeholders(?)= 12
+  - app/modules/enterprise_suite.py:L2251 tabla=qx_idempotency cols_explicitas=NO_LISTADAS placeholders(?)= 4
+  - app/modules/enterprise_suite.py:L2292 tabla=erp_finance_entries cols_explicitas=9 placeholders(?)= 6
+  - app/modules/enterprise_suite.py:L2308 tabla=qx_idempotency cols_explicitas=NO_LISTADAS placeholders(?)= 4
+  - app/modules/enterprise_suite.py:L2351 tabla=qx_idempotency cols_explicitas=NO_LISTADAS placeholders(?)= 4
+  - app/modules/enterprise_suite.py:L2556 tabla=qx_branch_transfers cols_explicitas=NO_LISTADAS placeholders(?)= 9
+  - app/modules/enterprise_suite.py:L2561 tabla=qx_idempotency cols_explicitas=NO_LISTADAS placeholders(?)= 4
+  - app/modules/enterprise_suite.py:L2584 tabla=qx_pos_reconciliations cols_explicitas=16 placeholders(?)= 16
+  - app/modules/enterprise_suite.py:L2589 tabla=erp_finance_entries cols_explicitas=9 placeholders(?)= 6
+  - app/modules/enterprise_suite.py:L2594 tabla=qx_idempotency cols_explicitas=NO_LISTADAS placeholders(?)= 4
+  - app/modules/enterprise_suite.py:L2616 tabla=qx_rma_returns cols_explicitas=11 placeholders(?)= 11
+  - app/modules/enterprise_suite.py:L2621 tabla=erp_finance_entries cols_explicitas=9 placeholders(?)= 6
+  - app/modules/enterprise_suite.py:L2626 tabla=qx_idempotency cols_explicitas=NO_LISTADAS placeholders(?)= 4
+  - app/modules/enterprise_suite.py:L2647 tabla=qx_omni_orders cols_explicitas=12 placeholders(?)= 12
+  - app/modules/enterprise_suite.py:L2652 tabla=qx_idempotency cols_explicitas=NO_LISTADAS placeholders(?)= 4
+  - app/modules/enterprise_suite.py:L2842 tabla=qx_branch_transfers cols_explicitas=10 placeholders(?)= 9
+  - app/modules/enterprise_suite.py:L2847 tabla=qx_idempotency cols_explicitas=5 placeholders(?)= 4
+  - app/modules/enterprise_suite.py:L2870 tabla=qx_pos_reconciliations cols_explicitas=13 placeholders(?)= 13
+  - app/modules/enterprise_suite.py:L2875 tabla=erp_finance_entries cols_explicitas=9 placeholders(?)= 6
+  - app/modules/enterprise_suite.py:L2880 tabla=qx_idempotency cols_explicitas=5 placeholders(?)= 4
+  - app/modules/enterprise_suite.py:L2902 tabla=qx_rma_returns cols_explicitas=11 placeholders(?)= 11
+  - app/modules/enterprise_suite.py:L2907 tabla=erp_finance_entries cols_explicitas=9 placeholders(?)= 6
+  - app/modules/enterprise_suite.py:L2912 tabla=qx_idempotency cols_explicitas=5 placeholders(?)= 4
+  - app/modules/enterprise_suite.py:L2933 tabla=qx_omni_orders cols_explicitas=12 placeholders(?)= 10
+  - app/modules/enterprise_suite.py:L2938 tabla=qx_idempotency cols_explicitas=5 placeholders(?)= 4
+
+[6] ESQUEMA REAL EN ARCHIVOS SQLITE
+
+--- DB: quorix.db ---
+  - erp_active_sessions (filas=27): [session_id TEXT PK, org_id TEXT NOT NULL, email TEXT NOT NULL, role TEXT NOT NULL, industry TEXT NOT NULL, idle_timeout_seconds INTEGER NOT NULL DEFAULT 82800, last_activity_at INTEGER NOT NULL, expires_at INTEGER NOT NULL]
+  - erp_audit_events (filas=18): [id TEXT PK, org_id TEXT NOT NULL, area TEXT NOT NULL, action TEXT NOT NULL, actor TEXT NOT NULL, role TEXT NOT NULL, entity_id TEXT, details_json TEXT NOT NULL, ai_insight TEXT NOT NULL, created_at TEXT NOT NULL]
+  - erp_audit_log (filas=0): [id TEXT PK, org_id TEXT NOT NULL, tx_group_id TEXT, action TEXT NOT NULL, entity_type TEXT, entity_id TEXT, payload_json TEXT, actor TEXT, created_at TEXT]
+  - erp_connectors (filas=2): [id TEXT PK, org_id TEXT NOT NULL, name TEXT NOT NULL, connector_type TEXT NOT NULL, target_url TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'active', last_sync_at TEXT, ai_summary TEXT]
+  - erp_department_records (filas=1): [id TEXT PK, org_id TEXT NOT NULL, department_key TEXT NOT NULL, department_name TEXT NOT NULL, function_name TEXT NOT NULL, doc_code TEXT NOT NULL, reference_code TEXT, party_name TEXT, nit_or_id TEXT, amount REAL DEFAULT 0, qty REAL DEFAULT 1, status TEXT DEFAULT 'REGISTRADO', details_json TEXT NOT NULL, ai_summary TEXT NOT NULL, actor TEXT NOT NULL, created_at TEXT NOT NULL]
+  - erp_employees (filas=5): [id TEXT PK, org_id TEXT NOT NULL, full_name TEXT NOT NULL, area TEXT NOT NULL, role_title TEXT NOT NULL, cost_center TEXT NOT NULL DEFAULT 'CC-OPERACIONES', monthly_salary REAL NOT NULL DEFAULT 3500.0, leave_status TEXT NOT NULL DEFAULT 'active', ai_summary TEXT, created_at TEXT NOT NULL]
+  - erp_finance (filas=0): [id TEXT PK, org_id TEXT NOT NULL, tx_group_id TEXT, entry_type TEXT NOT NULL, amount REAL NOT NULL DEFAULT 0.0, category TEXT, description TEXT, reference_doc TEXT, actor TEXT, created_at TEXT]
+  - erp_finance_entries (filas=17): [id TEXT PK, org_id TEXT, reference_id TEXT, tx_group_id TEXT, entry_type TEXT, amount REAL, category TEXT, description TEXT, reference_doc TEXT, actor TEXT, created_by TEXT NOT NULL DEFAULT 'system', created_at TEXT, updated_at TEXT, cost_center TEXT, branch_id TEXT, branch_code TEXT, status TEXT, notes TEXT, currency TEXT DEFAULT 'COP']
+  - erp_inventory (filas=1): [id TEXT PK, org_id TEXT NOT NULL, sku TEXT NOT NULL, name TEXT NOT NULL, warehouse TEXT NOT NULL, quantity REAL NOT NULL DEFAULT 0.0, updated_at TEXT]
+  - erp_inventory_items (filas=3): [id TEXT PK, org_id TEXT NOT NULL, sku TEXT NOT NULL, name TEXT NOT NULL, warehouse TEXT NOT NULL DEFAULT 'Principal', quantity INTEGER NOT NULL DEFAULT 100, reorder_point INTEGER NOT NULL DEFAULT 20, unit_cost REAL NOT NULL DEFAULT 50.0, unit_price REAL NOT NULL DEFAULT 90.0, ai_summary TEXT, updated_at TEXT NOT NULL]
+  - erp_orders (filas=5): [id TEXT PK, org_id TEXT NOT NULL, order_kind TEXT NOT NULL, counterparty TEXT NOT NULL, sku TEXT NOT NULL, quantity INTEGER NOT NULL, total_amount REAL NOT NULL, approval_status TEXT NOT NULL DEFAULT 'approved', finance_entry_id TEXT, ai_summary TEXT, created_by TEXT NOT NULL, created_at TEXT NOT NULL]
+  - erp_security_ledger (filas=0): [seq INTEGER PK, event_id TEXT NOT NULL, org_id TEXT NOT NULL, industry TEXT NOT NULL, actor TEXT NOT NULL, role TEXT NOT NULL, area TEXT NOT NULL, action TEXT NOT NULL, severity TEXT NOT NULL DEFAULT 'info', entity_id TEXT, before_json TEXT NOT NULL, after_json TEXT NOT NULL, ai_note TEXT NOT NULL, prev_hash TEXT NOT NULL, event_hash TEXT NOT NULL, created_at TEXT NOT NULL]
+  - erp_user_credentials (filas=0): [id TEXT PK, org_id TEXT NOT NULL, email TEXT NOT NULL, role TEXT NOT NULL DEFAULT 'viewer', industry TEXT NOT NULL DEFAULT 'retail', active INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL]
+  - qx_branch_transfers (filas=2): [transfer_id TEXT PK, org_id TEXT NOT NULL, tx_group_id TEXT NOT NULL, from_warehouse TEXT NOT NULL, to_warehouse TEXT NOT NULL, sku TEXT NOT NULL, qty REAL NOT NULL, status TEXT NOT NULL DEFAULT 'RECEIVED', actor TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT]
+  - qx_idempotency (filas=6): [idem_key TEXT PK, org_id TEXT NOT NULL, endpoint TEXT NOT NULL, response_json TEXT NOT NULL, created_at TEXT NOT NULL]
+  - qx_omni_orders (filas=0): [order_id TEXT PK, org_id TEXT NOT NULL, tx_group_id TEXT NOT NULL, channel TEXT NOT NULL, fulfillment_mode TEXT NOT NULL, sku TEXT NOT NULL, qty REAL NOT NULL, total_amount REAL NOT NULL, status TEXT NOT NULL DEFAULT 'RESERVED', invoice_doc_id TEXT, actor TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT]
+  - qx_pos_reconciliations (filas=2): [reconciliation_id TEXT PK, org_id TEXT NOT NULL, tx_group_id TEXT NOT NULL, branch_code TEXT NOT NULL, pos_code TEXT NOT NULL, opening_cash REAL NOT NULL, cash_sales_total REAL NOT NULL, expected_cash REAL NOT NULL, counted_cash REAL NOT NULL, variance_amount REAL NOT NULL, variance_type TEXT NOT NULL, actor TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT, shift_id TEXT, difference_cash REAL, status TEXT]
+  - qx_pos_shifts (filas=0): [shift_id TEXT PK, org_id TEXT NOT NULL, branch_code TEXT NOT NULL, pos_code TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'OPEN', opening_cash REAL NOT NULL DEFAULT 0.0, closing_cash REAL NOT NULL DEFAULT 0.0, expected_cash REAL NOT NULL DEFAULT 0.0, variance_cash REAL NOT NULL DEFAULT 0.0, actor TEXT NOT NULL, updated_at TEXT NOT NULL]
+  - qx_rma_returns (filas=2): [rma_id TEXT PK, org_id TEXT NOT NULL, tx_group_id TEXT NOT NULL, reference_doc TEXT NOT NULL, credit_note_id TEXT NOT NULL, sku TEXT NOT NULL, qty_returned REAL NOT NULL, refund_amount REAL NOT NULL, reason_code TEXT NOT NULL, actor TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT]
+  - qx_tax_rules (filas=0): [rule_id TEXT PK, org_id TEXT NOT NULL, code TEXT NOT NULL, rate_pct REAL NOT NULL, jurisdiction TEXT NOT NULL DEFAULT 'CO', valid_from TEXT NOT NULL, is_active INTEGER NOT NULL DEFAULT 1]
+  - retail_movements (filas=0): [id TEXT PK, org_id TEXT NOT NULL, module_code TEXT NOT NULL, module_name TEXT NOT NULL, function_name TEXT NOT NULL, sku TEXT, barcode TEXT, uom TEXT DEFAULT 'unidad', qty REAL DEFAULT 1, unit_price REAL DEFAULT 0, tax_iva_rate REAL DEFAULT 0.19, tax_amount REAL DEFAULT 0, total_amount REAL DEFAULT 0, warehouse TEXT DEFAULT 'ALM-PRINCIPAL', location_code TEXT DEFAULT 'P01-E01-N01', lot_code TEXT, expiry_date TEXT, payment_method TEXT, doc_status TEXT DEFAULT 'COMPLETADO', payload_json TEXT NOT NULL, ai_summary TEXT NOT NULL, actor TEXT NOT NULL, created_at TEXT NOT NULL]
+  - sqlite_sequence (filas=0): [name , seq ]
+
+--- DB: quorix_dev.db ---
+  - audit_events (filas=1192): [id INTEGER NOT NULL PK, event_id VARCHAR(64) NOT NULL, timestamp VARCHAR(64) NOT NULL, org_id VARCHAR(128) NOT NULL, user_id VARCHAR(128) NOT NULL, role VARCHAR(32) NOT NULL, department VARCHAR(64) NOT NULL, action VARCHAR(128) NOT NULL, resource VARCHAR(256) NOT NULL, outcome VARCHAR(32) NOT NULL, metadata_json TEXT NOT NULL]
+  - flow_executions (filas=347): [id INTEGER NOT NULL PK, execution_id VARCHAR(64) NOT NULL, executed_at VARCHAR(64) NOT NULL, org_id VARCHAR(128) NOT NULL, flow_name VARCHAR(256) NOT NULL, flow_type VARCHAR(64) NOT NULL, status VARCHAR(32) NOT NULL, amount FLOAT NOT NULL, target_provider VARCHAR(64) NOT NULL, requires_approval BOOLEAN NOT NULL, idempotency_key VARCHAR(128), sync_status VARCHAR(64), summary TEXT NOT NULL]
+
+--- DB: quorix_saas.db ---
+  - erp_user_credentials (filas=6): [id TEXT PK, org_id TEXT NOT NULL, email TEXT NOT NULL, role TEXT NOT NULL DEFAULT 'viewer', industry TEXT NOT NULL DEFAULT 'retail', active INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL]
+  - saas_organizations (filas=2): [org_id TEXT PK, company_name TEXT NOT NULL, tax_id TEXT DEFAULT '', active INTEGER NOT NULL DEFAULT 1, created_at INTEGER NOT NULL]
+  - saas_users (filas=4): [user_id TEXT PK, org_id TEXT NOT NULL, email TEXT NOT NULL, full_name TEXT NOT NULL, role TEXT NOT NULL DEFAULT 'viewer', password_hash TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, created_at INTEGER NOT NULL]

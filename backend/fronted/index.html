@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quorix Retail · Portal Cliente</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Quorix Retail <span>ERP/CRM</span></div>
+    <div class="meta">
+      <span id="levelBadge" class="badge">Nivel: Operativo</span>
+      <span class="badge badge-ok" id="apiStatus">API lista</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <h3>01. Talento Humano</h3>
+      <button onclick="selectHrFn('Ingresos y Vinculación de Personal')">Ingresos y Vinculación</button>
+      <button onclick="selectHrFn('Subir soportes (fotocédula, contrato, hoja de vida)')">Soportes</button>
+      <button onclick="selectHrFn('Gestión de Asistencia y Horas Extra')">Asistencia y Horas Extra</button>
+      <button onclick="selectHrFn('Registro de Turnos Semanales')">Turnos Semanales</button>
+      <button onclick="selectHrFn('Cálculo de Nómina y Comisiones de Venta')">Nómina y Comisiones</button>
+      <button onclick="selectHrFn('Vacaciones, Licencias y Evaluaciones')">Vacaciones y Evaluaciones</button>
+      <button onclick="selectHrFn('Resumen Estratégico RR.HH.')">Resumen Estratégico</button>
+    </aside>
+
+    <section class="workspace">
+      <div class="card">
+        <h2 id="areaTitle">01. Talento Humano y Nómina</h2>
+        <p id="areaDesc" class="muted">Selecciona una función a la izquierda para operar.</p>
+        <div id="areaDynamicFields" class="grid"></div>
+        <div class="actions">
+          <button class="btn-primary" onclick="submitAreaAction(this)">Guardar / Ejecutar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Registros y Resultados</h3>
+        <div id="areaRecordsList" class="records">
+          <div class="muted">Aún no hay consultas en esta vista.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Si abres en Vercel, pon aquí la URL pública de tu backend (o déjala vacía para local)
+    window.QUORIX_API_BASE = "";
+  </script>
+  <script src="./app.js"></script>
+</body>
+</html>
