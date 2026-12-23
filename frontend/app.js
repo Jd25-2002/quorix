@@ -2,9 +2,9 @@ const SESSION_KEY = "quorix_session_v1";
 const API_BASE = (window.QUORIX_API_BASE || "").replace(/\/+$/, "");
 
 const PRESET_USERS = [
-  { label: "Operativo (Tienda)", username: "operador@quorix.local", role: "operativo", roleLabel: "Operativo" },
-  { label: "Supervisor RR. HH.", username: "rrhh@quorix.local", role: "rrhh", roleLabel: "Supervisor RR. HH." },
-  { label: "Gerencia / Admin", username: "admin@quorix.local", role: "gerencia", roleLabel: "Gerencia / Admin" },
+  { label: "Operativo (Tienda)", username: "operador@quorix.local", role: "operativo" },
+  { label: "Supervisor RR. HH.", username: "rrhh@quorix.local", role: "rrhh" },
+  { label: "Gerencia / Admin", username: "admin@quorix.local", role: "gerencia" },
 ];
 
 const MODULES = {
@@ -70,11 +70,21 @@ const els = {
   viewSubtitle: document.getElementById("view-subtitle"),
   viewModeTag: document.getElementById("view-mode-tag"),
   execBtn: document.getElementById("exec-btn"),
-  demoSeedBtn: document.getElementById("demo-seed-btn"),
+  refreshBtn: document.getElementById("refresh-btn"),
   resultsEmpty: document.getElementById("results-empty"),
   resultsTableWrap: document.getElementById("results-table-wrap"),
   resultsTable: document.getElementById("results-table"),
 };
+
+function showAuthError(message) {
+  els.authError.textContent = message;
+  els.authError.hidden = false;
+}
+
+function clearAuthError() {
+  els.authError.textContent = "";
+  els.authError.hidden = true;
+}
 
 function renderPresets() {
   els.presetUsers.innerHTML = "";
@@ -86,26 +96,10 @@ function renderPresets() {
     btn.addEventListener("click", () => {
       els.loginUser.value = u.username;
       els.loginRole.value = u.role;
-      els.authError.hidden = true;
+      clearAuthError();
     });
     els.presetUsers.appendChild(btn);
   });
-}
-
-async function checkApiHealth() {
-  if (!API_BASE) {
-    state.apiOnline = false;
-    setApiBadges(false, "Modo demo (sin API)");
-    return;
-  }
-  try {
-    const res = await fetch(`${API_BASE}/health`, { method: "GET" });
-    state.apiOnline = res.ok;
-    setApiBadges(res.ok, res.ok ? "API lista" : "API con aviso");
-  } catch {
-    state.apiOnline = false;
-    setApiBadges(false, "Modo demo (offline)");
-  }
 }
 
 function setApiBadges(online, text) {
@@ -114,6 +108,22 @@ function setApiBadges(online, text) {
     el.textContent = text;
     el.className = `pill ${online ? "pill-ok" : "pill-warn"}`;
   });
+}
+
+async function checkApiHealth() {
+  if (!API_BASE) {
+    state.apiOnline = false;
+    setApiBadges(false, "API no configurada");
+    return;
+  }
+  try {
+    const res = await fetch(`${API_BASE}/health`, { method: "GET" });
+    state.apiOnline = res.ok;
+    setApiBadges(res.ok, res.ok ? "API lista" : `API HTTP ${res.status}`);
+  } catch {
+    state.apiOnline = false;
+    setApiBadges(false, "API sin conexión");
+  }
 }
 
 function saveSession(session) {
@@ -164,7 +174,7 @@ function selectModule(moduleId) {
 
   els.sidebarTitle.textContent = mod.label;
   els.viewTitle.textContent = mod.title;
-  els.viewModeTag.textContent = state.apiOnline ? "API conectada" : "Demo local";
+  els.viewModeTag.textContent = state.apiOnline ? "API conectada" : "API sin conexión";
 
   els.subnavList.innerHTML = "";
   mod.subitems.forEach((item, idx) => {
@@ -185,7 +195,7 @@ function selectModule(moduleId) {
 }
 
 function renderRows(rows) {
-  if (!rows.length) {
+  if (!Array.isArray(rows) || !rows.length) {
     els.resultsEmpty.hidden = false;
     els.resultsTableWrap.hidden = true;
     return;
@@ -194,103 +204,152 @@ function renderRows(rows) {
   els.resultsTable.querySelector("thead").innerHTML =
     `<tr>${cols.map((c) => `<th>${c}</th>`).join("")}</tr>`;
   els.resultsTable.querySelector("tbody").innerHTML = rows
-    .map((r) => `<tr>${cols.map((c) => `<td>${r[c]}</td>`).join("")}</tr>`)
+    .map((r) => `<tr>${cols.map((c) => `<td>${r[c] ?? ""}</td>`).join("")}</tr>`)
     .join("");
 
   els.resultsEmpty.hidden = true;
   els.resultsTableWrap.hidden = false;
 }
 
-async function handleExecute(seed = false) {
-  const payload = {
-    module: state.moduleId,
-    subitem: state.subitem,
-    role: state.session?.role,
-    seed,
+function authHeaders() {
+  return {
+    "Content-Type": "application/json",
+    ...(state.session?.token ? { Authorization: `Bearer ${state.session.token}` } : {}),
   };
+}
 
-  if (state.apiOnline && API_BASE) {
-    try {
-      const res = await fetch(`${API_BASE}/api/portal/execute`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(state.session?.token ? { Authorization: `Bearer ${state.session.token}` } : {}),
-        },
-        body: JSON.stringify(payload),
-      });
-      if (res.ok) {
-        const data = await res.json();
-        renderRows(Array.isArray(data.items) ? data.items : [data]);
-        return;
-      }
-    } catch {
-      // cae a demo si falla
-    }
+async function handleExecute() {
+  if (!API_BASE) {
+    renderRows([{ Estado: "Error", Detalle: "Configura QUORIX_API_BASE para operar." }]);
+    return;
+  }
+  if (!state.session?.token) {
+    renderRows([{ Estado: "Error", Detalle: "Sesión sin token válido. Vuelve a iniciar sesión." }]);
+    return;
   }
 
-  renderRows([
-    {
-      Estado: seed ? "Demo cargada" : "Registrado (demo)",
-      Módulo: MODULES[state.moduleId]?.label || state.moduleId,
-      Función: state.subitem,
-      Usuario: state.session?.username || "invitado",
-      Hora: new Date().toLocaleTimeString(),
-    },
-  ]);
+  try {
+    const res = await fetch(`${API_BASE}/api/portal/execute`, {
+      method: "POST",
+      headers: authHeaders(),
+      body: JSON.stringify({
+        module: state.moduleId,
+        subitem: state.subitem,
+        role: state.session.role,
+      }),
+    });
+
+    if (!res.ok) {
+      const msg = await res.text().catch(() => "");
+      renderRows([{ Estado: `HTTP ${res.status}`, Detalle: msg || "Error al ejecutar en backend." }]);
+      return;
+    }
+
+    const data = await res.json();
+    renderRows(Array.isArray(data.items) ? data.items : [data]);
+  } catch {
+    renderRows([{ Estado: "Sin conexión", Detalle: "No se pudo contactar al backend." }]);
+  }
+}
+
+async function handleRefresh() {
+  if (!API_BASE || !state.session?.token) {
+    renderRows([{ Estado: "Error", Detalle: "API o token no disponible." }]);
+    return;
+  }
+
+  try {
+    const params = new URLSearchParams({
+      module: state.moduleId,
+      subitem: state.subitem,
+    });
+    const res = await fetch(`${API_BASE}/api/portal/records?${params.toString()}`, {
+      method: "GET",
+      headers: authHeaders(),
+    });
+
+    if (!res.ok) {
+      const msg = await res.text().catch(() => "");
+      renderRows([{ Estado: `HTTP ${res.status}`, Detalle: msg || "Error al consultar registros." }]);
+      return;
+    }
+
+    const data = await res.json();
+    renderRows(Array.isArray(data.items) ? data.items : Array.isArray(data) ? data : [data]);
+  } catch {
+    renderRows([{ Estado: "Sin conexión", Detalle: "No se pudo consultar el backend." }]);
+  }
 }
 
 els.loginForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const username = els.loginUser.value.trim();
-  const role = els.loginRole.value;
-  const password = els.loginSecret.value;
+  clearAuthError();
 
-  if (!username) {
-    els.authError.textContent = "Ingresa un usuario o correo.";
-    els.authError.hidden = false;
+  const username = els.loginUser.value.trim();
+  const password = els.loginSecret.value;
+  const role = els.loginRole.value;
+
+  if (!username || !password) {
+    showAuthError("Ingresa usuario y contraseña.");
     return;
   }
 
-  let token = "";
-  let resolvedRole = role;
-
-  if (API_BASE) {
-    try {
-      const res = await fetch(`${API_BASE}/auth/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password, role }),
-      });
-      if (res.ok) {
-        const data = await res.json();
-        token = data.access_token || data.token || "";
-        resolvedRole = data.role || role;
-      }
-    } catch {
-      // continúa en modo demo local para no bloquear la vista en Vercel
-    }
+  if (!API_BASE) {
+    showAuthError(
+      "Falta configurar QUORIX_API_BASE para este origen (usa backend local o URL HTTPS)."
+    );
+    return;
   }
 
-  const session = { username, role: resolvedRole, token };
-  saveSession(session);
-  enterShell(session);
+  try {
+    const res = await fetch(`${API_BASE}/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, password, role }),
+    });
+
+    if (!res.ok) {
+      showAuthError(`Credenciales inválidas o error del servidor (HTTP ${res.status}).`);
+      return;
+    }
+
+    const data = await res.json();
+    const token = data.access_token || data.token || "";
+    if (!token) {
+      showAuthError("El backend no devolvió un token de sesión.");
+      return;
+    }
+
+    const session = {
+      username: data.username || username,
+      role: data.role || role,
+      token,
+    };
+
+    saveSession(session);
+    enterShell(session);
+  } catch {
+    showAuthError("No se pudo conectar con el backend (revisa Uvicorn, HTTPS o CORS).");
+  }
 });
 
 els.moduleSelect.addEventListener("change", (e) => selectModule(e.target.value));
-els.execBtn.addEventListener("click", () => handleExecute(false));
-els.demoSeedBtn.addEventListener("click", () => handleExecute(true));
+els.execBtn.addEventListener("click", handleExecute);
+els.refreshBtn.addEventListener("click", handleRefresh);
 els.logoutBtn.addEventListener("click", () => {
   clearSession();
   state.session = null;
   els.appShell.hidden = true;
   els.authView.hidden = false;
+  clearAuthError();
 });
 
 renderPresets();
 checkApiHealth();
 
 const existing = loadSession();
-if (existing?.username) {
+if (existing?.username && existing?.token) {
   enterShell(existing);
+} else {
+  clearSession();
 }

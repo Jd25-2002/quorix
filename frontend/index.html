@@ -17,7 +17,7 @@
 
         <h1>Ingreso al portal</h1>
         <p class="muted">
-          Selecciona un perfil de prueba o ingresa tus credenciales para dirigirte al menú correspondiente.
+          Selecciona un perfil o ingresa tus credenciales para dirigirte al menú correspondiente.
         </p>
 
         <div class="preset-users" id="preset-users"></div>
@@ -29,8 +29,8 @@
           </label>
 
           <label class="field">
-            <span>Contraseña / Token (opcional en demo)</span>
-            <input id="login-secret" name="password" type="password" placeholder="••••••••" />
+            <span>Contraseña / Token</span>
+            <input id="login-secret" name="password" type="password" required placeholder="••••••••" />
           </label>
 
           <label class="field">
@@ -83,7 +83,7 @@
 
             <div id="view-actions" class="actions-row">
               <button id="exec-btn" type="button" class="btn btn-primary">Guardar / Ejecutar</button>
-              <button id="demo-seed-btn" type="button" class="btn btn-secondary">Cargar datos de ejemplo</button>
+              <button id="refresh-btn" type="button" class="btn btn-secondary">Consultar registros</button>
             </div>
           </section>
 
@@ -102,9 +102,11 @@
     </div>
 
     <script>
-      // Configura aquí tu backend cuando lo publiques (ej. Render/Railway/ngrok).
-      // Si queda vacío o no responde, app.js usa modo demo local sin romper la UI.
-      window.QUORIX_API_BASE = window.QUORIX_API_BASE || "";
+      // En local (127.0.0.1 / localhost) apunta al FastAPI local.
+      // En producción (HTTPS), define window.QUORIX_API_BASE con tu URL HTTPS pública.
+      const isLocalHost = ["127.0.0.1", "localhost"].includes(window.location.hostname);
+      window.QUORIX_API_BASE =
+        window.QUORIX_API_BASE || (isLocalHost ? "http://127.0.0.1:8000" : "");
     </script>
     <script src="./app.js"></script>
   </body>
