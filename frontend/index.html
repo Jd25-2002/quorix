@@ -1,55 +1,111 @@
 <!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Quorix Retail · Portal Cliente</title>
-  <link rel="stylesheet" href="./styles.css" />
-</head>
-<body>
-  <header class="topbar">
-    <div class="brand">Quorix Retail <span>ERP/CRM</span></div>
-    <div class="meta">
-      <span id="levelBadge" class="badge">Nivel: Operativo</span>
-      <span class="badge badge-ok" id="apiStatus">API lista</span>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quorix Retail ERP/CRM</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- VISTA 1: INGRESO DE USUARIO -->
+    <main id="auth-view" class="auth-wrap" aria-label="Inicio de sesión">
+      <section class="auth-card">
+        <div class="brand-row">
+          <span class="brand-title">Quorix Retail <span class="brand-accent">ERP/CRM</span></span>
+          <span id="auth-api-badge" class="pill pill-muted">Verificando API…</span>
+        </div>
+
+        <h1>Ingreso al portal</h1>
+        <p class="muted">
+          Selecciona un perfil de prueba o ingresa tus credenciales para dirigirte al menú correspondiente.
+        </p>
+
+        <div class="preset-users" id="preset-users"></div>
+
+        <form id="login-form" class="form-grid">
+          <label class="field">
+            <span>Usuario o correo</span>
+            <input id="login-user" name="username" type="text" required placeholder="ej. admin@quorix.local" />
+          </label>
+
+          <label class="field">
+            <span>Contraseña / Token (opcional en demo)</span>
+            <input id="login-secret" name="password" type="password" placeholder="••••••••" />
+          </label>
+
+          <label class="field">
+            <span>Rol / Nivel de acceso</span>
+            <select id="login-role" name="role">
+              <option value="operativo">Operativo</option>
+              <option value="rrhh">Supervisor RR. HH.</option>
+              <option value="gerencia">Gerencia / Admin</option>
+            </select>
+          </label>
+
+          <button type="submit" class="btn btn-primary">Entrar al menú</button>
+          <p id="auth-error" class="error-text" role="alert" hidden></p>
+        </form>
+      </section>
+    </main>
+
+    <!-- VISTA 2: SHELL PRINCIPAL -->
+    <div id="app-shell" class="shell" hidden>
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="brand-title">Quorix Retail <span class="brand-accent">ERP/CRM</span></span>
+          <label class="sr-only" for="module-select">Módulo activo</label>
+          <select id="module-select" class="select-compact"></select>
+        </div>
+
+        <div class="topbar-right">
+          <span id="session-user" class="pill pill-muted">Usuario</span>
+          <span id="session-role" class="pill pill-role">Nivel: Operativo</span>
+          <span id="api-status" class="pill pill-ok">API lista</span>
+          <button id="logout-btn" type="button" class="btn btn-ghost">Cambiar usuario</button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="sidebar">
+          <h2 id="sidebar-module-title" class="sidebar-title">01. Talento Humano</h2>
+          <nav id="subnav-list" class="subnav" aria-label="Funciones del módulo"></nav>
+        </aside>
+
+        <main class="content">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h1 id="view-title">01. Talento Humano y Nómina</h1>
+                <p id="view-subtitle" class="muted">Selecciona una función a la izquierda para operar.</p>
+              </div>
+              <span id="view-mode-tag" class="pill pill-muted">Módulo</span>
+            </div>
+
+            <div id="view-actions" class="actions-row">
+              <button id="exec-btn" type="button" class="btn btn-primary">Guardar / Ejecutar</button>
+              <button id="demo-seed-btn" type="button" class="btn btn-secondary">Cargar datos de ejemplo</button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Registros y Resultados</h2>
+            <p id="results-empty" class="muted">Aún no hay consultas en esta vista.</p>
+            <div id="results-table-wrap" class="table-wrap" hidden>
+              <table id="results-table">
+                <thead></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
     </div>
-  </header>
 
-  <main class="layout">
-    <aside class="sidebar">
-      <h3>01. Talento Humano</h3>
-      <button onclick="selectHrFn('Ingresos y Vinculación de Personal')">Ingresos y Vinculación</button>
-      <button onclick="selectHrFn('Subir soportes (fotocédula, contrato, hoja de vida)')">Soportes</button>
-      <button onclick="selectHrFn('Gestión de Asistencia y Horas Extra')">Asistencia y Horas Extra</button>
-      <button onclick="selectHrFn('Registro de Turnos Semanales')">Turnos Semanales</button>
-      <button onclick="selectHrFn('Cálculo de Nómina y Comisiones de Venta')">Nómina y Comisiones</button>
-      <button onclick="selectHrFn('Vacaciones, Licencias y Evaluaciones')">Vacaciones y Evaluaciones</button>
-      <button onclick="selectHrFn('Resumen Estratégico RR.HH.')">Resumen Estratégico</button>
-    </aside>
-
-    <section class="workspace">
-      <div class="card">
-        <h2 id="areaTitle">01. Talento Humano y Nómina</h2>
-        <p id="areaDesc" class="muted">Selecciona una función a la izquierda para operar.</p>
-        <div id="areaDynamicFields" class="grid"></div>
-        <div class="actions">
-          <button class="btn-primary" onclick="submitAreaAction(this)">Guardar / Ejecutar</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>Registros y Resultados</h3>
-        <div id="areaRecordsList" class="records">
-          <div class="muted">Aún no hay consultas en esta vista.</div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    // Si abres en Vercel, pon aquí la URL pública de tu backend (o déjala vacía para local)
-    window.QUORIX_API_BASE = "";
-  </script>
-  <script src="./app.js"></script>
-</body>
+    <script>
+      // Configura aquí tu backend cuando lo publiques (ej. Render/Railway/ngrok).
+      // Si queda vacío o no responde, app.js usa modo demo local sin romper la UI.
+      window.QUORIX_API_BASE = window.QUORIX_API_BASE || "";
+    </script>
+    <script src="./app.js"></script>
+  </body>
 </html>
